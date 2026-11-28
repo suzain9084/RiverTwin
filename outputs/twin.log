@@ -1,0 +1,30 @@
+2026-11-28 17:13:22,913 INFO Loading CAMELS-IND gauge 07007
+2026-11-28 17:13:23,211 INFO Building causal features
+2026-11-28 17:13:23,248 INFO Selecting the one-day model on 2010–2013
+2026-11-28 17:13:31,848 INFO Selecting bias correction on the validation walk
+2026-11-28 17:13:32,245 INFO No Sentinel-1 cache and --gee was not set. Satellite state stays empty.
+2026-11-28 17:13:32,245 INFO Validation cycle 2010–2013
+2026-11-28 17:13:38,256 INFO Replay cycle 2014–2018
+2026-11-28 17:14:53,551 INFO Writing history and both cycles to SQLite
+2026-11-28 17:14:56,452 INFO Replay NSE raw 0.816 corrected 0.816
+2026-11-28 17:14:56,453 INFO Wrote E:\projects\SEC-Project\docs\experimental_results.md
+2026-11-28 17:15:38,809 INFO Loading CAMELS-IND gauge 07007
+2026-11-28 17:15:39,076 INFO Building causal features
+2026-11-28 17:15:39,111 INFO Selecting the one-day model on 2010–2013
+2026-11-28 17:15:47,244 INFO Selecting bias correction on the validation walk
+2026-11-28 17:15:47,589 INFO No Sentinel-1 cache and --gee was not set. Satellite state stays empty.
+2026-11-28 17:15:47,589 INFO Validation cycle 2010–2013
+2026-11-28 17:15:53,305 INFO Replay cycle 2014–2018
+2026-11-28 17:17:09,167 INFO Writing history and both cycles to SQLite
+2026-11-28 17:17:11,914 INFO Replay NSE raw 0.816 corrected 0.816
+2026-11-28 17:17:11,914 INFO Wrote E:\projects\SEC-Project\docs\experimental_results.md
+2026-11-28 17:21:28,030 INFO Loading CAMELS-IND gauge 07007
+2026-11-28 17:21:28,314 INFO Building causal features
+2026-11-28 17:21:28,351 INFO Selecting the one-day model on 2010–2013
+2026-11-28 17:21:36,899 INFO Selecting bias correction on the validation walk
+2026-11-28 17:21:37,252 INFO No Sentinel-1 cache and --gee was not set. Satellite state stays empty.
+2026-11-28 17:21:37,252 INFO Validation cycle 2010–2013
+2026-11-28 17:21:43,048 INFO Replay cycle 2014–2018
+2026-11-28 17:22:56,861 INFO Writing history and both cycles to SQLite
+2026-11-28 17:22:59,540 INFO Replay NSE raw 0.816 corrected 0.816
+2026-11-28 17:22:59,540 INFO Wrote E:\projects\SEC-Project\docs\experimental_results.md

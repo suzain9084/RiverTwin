@@ -1,0 +1,12 @@
+{
+  "model_version": "lgbm-07007-h1-1980-2009-h3",
+  "params": {
+    "name": "leaves63",
+    "num_leaves": 63,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "min_child_samples": 40,
+    "weighted": false
+  },
+  "note": "hyperparameters inherited from the one-day model"
+}

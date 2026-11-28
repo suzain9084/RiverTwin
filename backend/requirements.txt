@@ -1,5 +1,0 @@
-numpy
-torch
-fastapi
-uvicorn
-pyshp

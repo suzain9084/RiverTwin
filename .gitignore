@@ -3,6 +3,7 @@ frontend/node_modules/
 **/__pycache__/
 *.pyc
 .vite/
+outputs/twin.sqlite
 
 # Other CAMELS-IND catchments. This twin uses Gomlai (07007) only.
 data/CAMELS_IND_All_Catchments/catchment_mean_forcings/*

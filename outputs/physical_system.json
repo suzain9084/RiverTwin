@@ -1,0 +1,58 @@
+{
+  "gauge_id": "07007",
+  "name": "Gomlai",
+  "river": "Brahmani",
+  "basin": "Brahmani-Baitarani",
+  "lat": 21.83544,
+  "lon": 84.94374,
+  "area_km2": 21758.0,
+  "cwc_area_km2": 21950.0,
+  "elevation_m": {
+    "mean": 503.3641351,
+    "min": 133.0,
+    "max": 1110.0,
+    "gauge": 147.0
+  },
+  "slope_mean_deg": 7.659350963,
+  "annual_precipitation_mm": 1328.89,
+  "q_mean_mm_per_day": 1.385,
+  "baseflow_index": 0.462,
+  "water_frac": 0.008721,
+  "flooded_veg_frac": 0.000797,
+  "crops_frac": 0.39535,
+  "trees_frac": 0.396468,
+  "num_dams": 3.0,
+  "reservoir_index": 0.133674759,
+  "directly_observed": [
+    "catchment-mean precipitation, temperature, GLEAM PET and AET, IMDAA soil moisture",
+    "gauge discharge at Gomlai, m3/s"
+  ],
+  "derived": [
+    "antecedent precipitation index",
+    "high-flow flag from the training-period discharge quantile",
+    "Sentinel-1 catchment water fraction, when a scene table is present"
+  ],
+  "predicted": [
+    "discharge one day ahead",
+    "discharge three days ahead"
+  ],
+  "geometry": {
+    "crs": "EPSG:4326",
+    "bbox": [
+      83.88233407,
+      21.6904679,
+      85.76766667,
+      23.6093294
+    ],
+    "n_points": 2690,
+    "gauge_point": [
+      84.9425,
+      21.8378
+    ]
+  },
+  "limits": [
+    "Middle Brahmani gauge, minimum elevation about 133 m, not the coastal delta.",
+    "No river centerline is stored in the CAMELS-IND shapefiles used here.",
+    "No water level or pixel flood label is in the local dataset."
+  ]
+}

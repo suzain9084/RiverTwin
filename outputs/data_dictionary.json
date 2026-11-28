@@ -1,0 +1,93 @@
+{
+  "gauge_id": "07007",
+  "site_name": "Gomlai",
+  "source": "CAMELS-IND v2.2",
+  "citation": "Mangukiya, N. K., and Sharma, A.: CAMELS-IND, ESSD, 2025.",
+  "discharge_unit": "m3/s",
+  "forcing_start": "1980-01-01",
+  "forcing_end": "2020-12-31",
+  "n_days": 14976,
+  "discharge_missing": {
+    "n_missing": 700,
+    "first": "2019-02-01",
+    "last": "2020-12-31"
+  },
+  "variables": [
+    {
+      "name": "prcp",
+      "unit": "mm/day",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "tmax",
+      "unit": "degC",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "tmin",
+      "unit": "degC",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "tavg",
+      "unit": "degC",
+      "spatial_support": "catchment_mean",
+      "role": "audit_only"
+    },
+    {
+      "name": "pet_singer",
+      "unit": "mm/day",
+      "spatial_support": "catchment_mean",
+      "role": "unused_incomplete"
+    },
+    {
+      "name": "pet_gleam",
+      "unit": "mm/day",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "aet_gleam",
+      "unit": "mm/day",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "sm_lvl1",
+      "unit": "kg/m2",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "sm_lvl2",
+      "unit": "kg/m2",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "sm_lvl3",
+      "unit": "kg/m2",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "sm_lvl4",
+      "unit": "kg/m2",
+      "spatial_support": "catchment_mean",
+      "role": "model_input"
+    },
+    {
+      "name": "discharge",
+      "unit": "m3/s",
+      "spatial_support": "gauge",
+      "role": "observed_outlet_state"
+    }
+  ],
+  "not_used": [
+    "pet_singer is empty for all of 1980; pet_gleam is used instead",
+    "lstm_pred_streamflow.csv is not an observation and is not a model input"
+  ]
+}

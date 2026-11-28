@@ -1,0 +1,36 @@
+{
+  "model_version": "lgbm-07007-h1-1980-2009",
+  "params": {
+    "name": "leaves63",
+    "num_leaves": 63,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "min_child_samples": 40,
+    "weighted": false
+  },
+  "features": [
+    "prcp_lag1",
+    "prcp_lag2",
+    "prcp_lag3",
+    "prcp_lag5",
+    "prcp_lag7",
+    "prcp_sum3",
+    "prcp_sum7",
+    "prcp_sum15",
+    "prcp_sum30",
+    "api_lag1",
+    "pet_lag1",
+    "aet_lag1",
+    "sm1_lag1",
+    "sm2_lag1",
+    "sm3_lag1",
+    "sm4_lag1",
+    "tmax_lag1",
+    "tmin_lag1",
+    "q_lag1",
+    "q_lag2",
+    "q_lag3",
+    "doy_sin",
+    "doy_cos"
+  ]
+}
