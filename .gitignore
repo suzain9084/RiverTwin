@@ -1,0 +1,13 @@
+venv/
+frontend/node_modules/
+**/__pycache__/
+*.pyc
+.vite/
+
+# Other CAMELS-IND catchments. This twin uses Gomlai (07007) only.
+data/CAMELS_IND_All_Catchments/catchment_mean_forcings/*
+!data/CAMELS_IND_All_Catchments/catchment_mean_forcings/07007.csv
+data/CAMELS_IND_All_Catchments/streamflow_timeseries/lstm_pred_streamflow.csv
+data/CAMELS_IND_All_Catchments/shapefiles_catchment/*
+!data/CAMELS_IND_All_Catchments/shapefiles_catchment/07_brahmani_baitarni/
+!data/CAMELS_IND_All_Catchments/shapefiles_catchment/07_brahmani_baitarni/**

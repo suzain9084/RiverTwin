@@ -1,0 +1,172 @@
+{
+  "gauge": {
+    "id": "7007",
+    "name": "Gomlai",
+    "river": "Brahmani",
+    "basin": "Brahmani-Baitarani",
+    "lat": 21.83544,
+    "lon": 84.94374,
+    "area_km2": 21758.0
+  },
+  "splits": {
+    "train": "1980-01-01 to 2013-12-31",
+    "validation": "2014-01-01 to 2016-12-31",
+    "test": "2017-01-01 to 2018-12-31"
+  },
+  "thresholds": {
+    "warning": 1657.6,
+    "danger": 3317.8
+  },
+  "alpha": 0.15,
+  "bands": {
+    "h1": [
+      -73.4,
+      130.0
+    ],
+    "h2": [
+      -214.6,
+      69.5
+    ],
+    "h3": [
+      -255.4,
+      60.1
+    ]
+  },
+  "metrics": {
+    "persistence": {
+      "h1": {
+        "nse": 0.684,
+        "rmse": 547.1
+      },
+      "h2": {
+        "nse": 0.355,
+        "rmse": 781.4
+      },
+      "h3": {
+        "nse": 0.234,
+        "rmse": 851.8
+      }
+    },
+    "open_loop": {
+      "h1": {
+        "nse": 0.641,
+        "rmse": 583.5
+      },
+      "h2": {
+        "nse": 0.541,
+        "rmse": 659.1
+      },
+      "h3": {
+        "nse": 0.437,
+        "rmse": 730.5
+      }
+    },
+    "update_only": {
+      "h1": {
+        "nse": 0.763,
+        "rmse": 474.2
+      },
+      "h2": {
+        "nse": 0.607,
+        "rmse": 610.2
+      },
+      "h3": {
+        "nse": 0.487,
+        "rmse": 697.0
+      }
+    },
+    "twin": {
+      "h1": {
+        "nse": 0.769,
+        "rmse": 467.4
+      },
+      "h2": {
+        "nse": 0.608,
+        "rmse": 609.7
+      },
+      "h3": {
+        "nse": 0.487,
+        "rmse": 697.1
+      }
+    }
+  },
+  "warnings": {
+    "open_loop": {
+      "hits": 22,
+      "misses": 15,
+      "false_alarms": 1,
+      "hit_rate": 0.595,
+      "mean_lead_days": 2.37,
+      "flood_days_with_notice": 27,
+      "warning_m3s": 1657.6,
+      "danger_m3s": 3317.8
+    },
+    "twin": {
+      "hits": 30,
+      "misses": 7,
+      "false_alarms": 6,
+      "hit_rate": 0.811,
+      "mean_lead_days": 2.41,
+      "flood_days_with_notice": 34,
+      "warning_m3s": 1657.6,
+      "danger_m3s": 3317.8
+    }
+  },
+  "flood": {
+    "peak_date": "2017-07-27",
+    "peak_flow": 12999.9,
+    "high_flow_start": "2017-07-23",
+    "high_flow_end": "2017-08-19",
+    "sentinel": {
+      "peak_date": "2017-07-27",
+      "high_flow_start": "2017-07-23",
+      "high_flow_end": "2017-08-19",
+      "passes": [
+        {
+          "date": "2017-07-23",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": -4
+        },
+        {
+          "date": "2017-07-30",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": 3
+        },
+        {
+          "date": "2017-08-04",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": 8
+        },
+        {
+          "date": "2017-08-11",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": 15
+        }
+      ],
+      "during_flood": [
+        {
+          "date": "2017-07-23",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": -4
+        },
+        {
+          "date": "2017-07-30",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": 3
+        },
+        {
+          "date": "2017-08-04",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": 8
+        },
+        {
+          "date": "2017-08-11",
+          "satellite": "Sentinel-1A",
+          "days_from_peak": 15
+        }
+      ],
+      "method": "Sentinel-1 IW GRD scenes that cover Gomlai while the gauge was above its warning flow. The area map itself is the Earth Engine script backend/satellite/gomlai_gee.js."
+    }
+  },
+  "note": "The replay stops at the end of 2018. In this CAMELS-IND extract, Gomlai has almost no observed flow in the 2019 and 2020 monsoons."
+}
