@@ -46,6 +46,70 @@ header p {
 .alert.Danger strong { color: #9f1239; }
 .alert .meta { color: #526158; text-align: right; }
 
+.twin-state {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.twin-state article {
+  background: white;
+  border: 1px solid #d5ddd6;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.twin-state span,
+.twin-state em {
+  color: #526158;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.twin-state b {
+  display: block;
+  margin: 4px 0;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.twin-state .Normal,
+.twin-state .in { color: #3f6212; }
+.twin-state .Warning { color: #9a6700; }
+.twin-state .Danger,
+.twin-state .out { color: #9f1239; }
+
+.river { margin: 0; }
+.river .note { margin: 10px 0 0; }
+.reach-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #d7ebe8;
+  line-height: 0;
+}
+.reach { width: 100%; height: auto; display: block; }
+.reach-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+}
+.reach-meta span { color: #526158; font-size: 13px; }
+.reach-meta b { font-size: 22px; font-weight: 650; }
+.reach-meta small { font-size: 13px; font-weight: 500; color: #526158; }
+.reach-meta em { font-style: normal; font-weight: 650; }
+.reach-card.hero .reach-meta b { font-size: 28px; }
+.reach-meta .Normal { color: #3f6212; }
+.reach-meta .Warning { color: #9a6700; }
+.reach-meta .Danger { color: #9f1239; }
+.river-forecasts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
 .controls {
   margin-top: 14px;
   display: grid;
@@ -79,6 +143,8 @@ header p {
   padding: 16px;
 }
 
+.wrap > .card { margin-top: 14px; }
+
 .card h2 {
   margin: 0 0 10px;
   font-size: 16px;
@@ -87,6 +153,8 @@ header p {
 .chart { width: 100%; height: auto; display: block; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; color: #526158; font-size: 13px; margin-top: 8px; }
 .swatch { display: inline-block; width: 18px; height: 4px; margin-right: 6px; vertical-align: middle; }
+.swatch.flood-warning { height: 10px; background: #c4841d; border-radius: 2px; }
+.swatch.flood-danger { height: 10px; background: #9f1239; border-radius: 2px; }
 .band { background: #b7d4d4; height: 10px; }
 
 .horizons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -98,14 +166,75 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { text-align: right; padding: 6px 4px; border-bottom: 1px solid #e4ebe6; }
 th:first-child, td:first-child { text-align: left; }
 
-.map { height: 320px; border-radius: 10px; }
-.passes { margin: 8px 0 0; padding-left: 18px; }
-.passes li { margin: 4px 0; }
+.map { height: 360px; border-radius: 10px; }
+.rain-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #526158;
+  font-size: 13px;
+}
+.rain-key i {
+  flex: 1;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #e6d3b0, #0e6b6b);
+}
 .note { color: #526158; font-size: 14px; line-height: 1.45; }
+
+.peak-miss {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8efef;
+  border: 1px solid #e7cfcb;
+  color: #1c2b24;
+  line-height: 1.45;
+}
+.peak-miss b { display: block; margin-bottom: 4px; }
+
+.event-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.event-facts article {
+  background: #f6faf7;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.event-facts span,
+.event-facts em {
+  color: #526158;
+  font-size: 13px;
+  font-style: normal;
+}
+.event-facts b {
+  display: block;
+  margin: 4px 0;
+  font-size: 26px;
+  font-weight: 650;
+  color: #9f1239;
+}
+.card h3 {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+caption {
+  caption-side: bottom;
+  text-align: left;
+  color: #526158;
+  font-size: 13px;
+  padding-top: 8px;
+}
+.peak-row td { font-weight: 650; }
 .status { padding: 48px 16px; text-align: center; }
 
 @media (max-width: 900px) {
-  .grid, .controls, .horizons { grid-template-columns: 1fr; }
+  .grid, .controls, .horizons, .twin-state, .river-forecasts, .event-facts { grid-template-columns: 1fr; }
   .alert { align-items: flex-start; flex-direction: column; }
   .alert .meta { text-align: left; }
 }

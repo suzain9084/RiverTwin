@@ -1,40 +1,66 @@
 import { useEffect, useMemo, useState } from 'react'
 import Hydrograph from './Hydrograph'
 import MapView from './MapView'
+import RiverStage from './RiverStage'
 import './App.css'
 
 const number = (value) => (value == null ? '—' : Math.round(value).toLocaleString('en-IN'))
 
-function ScoreTable({ metrics }) {
-  const rows = [
-    ['Persistence', metrics.persistence],
-    ['Open loop', metrics.open_loop],
-    ['New reading only', metrics.update_only],
-    ['Twin', metrics.twin],
-  ]
+function longDate(iso) {
+  if (!iso) return '—'
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+function dayMonth(iso) {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+}
+
+function signed(value) {
+  if (value == null) return '—'
+  const rounded = Math.round(value)
+  const text = Math.abs(rounded).toLocaleString('en-IN')
+  if (rounded > 0) return `+${text}`
+  if (rounded < 0) return `−${text}`
+  return '0'
+}
+
+function TwinState({ day }) {
+  const landing = day.landing?.twin
+  const inBand = landing && day.flow != null ? day.flow >= landing.low && day.flow <= landing.high : null
+  const correction = day.issued?.correction
+  let adjustment = 'No forecast issued'
+  if (correction != null) {
+    adjustment = Math.abs(correction) < 20
+      ? 'Tracking the gauge'
+      : correction > 0 ? 'Raising the forecast' : 'Lowering the forecast'
+  }
+  const outlook = day.issued?.alert_twin || 'No forecast'
+  let yesterday = 'No forecast from yesterday'
+  if (landing) yesterday = inBand ? 'Inside the likely range' : 'Outside the likely range'
+
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Model</th>
-          <th>1-day NSE</th>
-          <th>2-day</th>
-          <th>3-day</th>
-          <th>1-day RMSE</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([label, score]) => (
-          <tr key={label}>
-            <td>{label}</td>
-            <td>{score.h1.nse}</td>
-            <td>{score.h2.nse}</td>
-            <td>{score.h3.nse}</td>
-            <td>{number(score.h1.rmse)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <section className="twin-state" aria-label="State of the twin">
+      <article>
+        <span>River now</span>
+        <b>{number(day.flow)} m³/s</b>
+        <em className={day.observed_alert || ''}>{day.observed_alert || 'No reading'}</em>
+      </article>
+      <article>
+        <span>Twin said yesterday</span>
+        <b>{number(landing?.value)} m³/s</b>
+        <em className={inBand == null ? '' : inBand ? 'in' : 'out'}>{yesterday}</em>
+      </article>
+      <article>
+        <span>Adjustment today</span>
+        <b>{signed(correction)} m³/s</b>
+        <em>{adjustment}</em>
+      </article>
+      <article>
+        <span>Next 3 days</span>
+        <b className={day.issued?.alert_twin || ''}>{outlook}</b>
+        <em>Highest alert the twin is issuing</em>
+      </article>
+    </section>
   )
 }
 
@@ -71,6 +97,12 @@ export default function App() {
   const { summary } = data
   const alert = day.issued?.alert_twin || 'Normal'
   const flood = summary.flood
+  const assessment = flood.assessment
+  const radar = flood.radar
+  const radarStart = radar?.start || '2017-07-23'
+  const radarEnd = radar?.end || '2017-08-11'
+  const radarLabel = `${longDate(radarStart)} to ${longDate(radarEnd)}`
+  const showFlood = Boolean(data.flood) && day.date >= radarStart && day.date <= radarEnd
 
   return (
     <div className="page">
@@ -90,10 +122,11 @@ export default function App() {
           </div>
           <div className="meta">
             <div>{new Date(day.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
-            <div>River today: {day.observed_alert || '—'} · {number(day.flow)} m³/s</div>
-            <div>Rain {day.rain} mm · correction {number(day.issued?.correction)} m³/s</div>
+            <div>Gauge {summary.gauge.id} on the {summary.gauge.river}</div>
           </div>
         </section>
+
+        <TwinState day={day} />
 
         <div className="controls">
           <input
@@ -123,6 +156,16 @@ export default function App() {
           </button>
         </div>
 
+        <section className="card">
+          <h2>River at the gauge</h2>
+          <RiverStage
+            day={day}
+            warning={summary.thresholds.warning}
+            danger={summary.thresholds.danger}
+            assessment={flood.assessment}
+          />
+        </section>
+
         <div className="grid">
           <section className="card">
             <h2>Flow, forecast and band</h2>
@@ -130,65 +173,74 @@ export default function App() {
             <div className="legend">
               <span><i className="swatch" style={{ background: '#1c2b24' }} /> Observed</span>
               <span><i className="swatch" style={{ background: '#0e6b6b' }} /> Twin, 1 day ahead</span>
-              <span><i className="swatch" style={{ background: '#8aa097' }} /> Open loop</span>
               <span><i className="swatch band" /> Likely range</span>
             </div>
-            <div className="horizons">
-              {[1, 2, 3].map((horizon) => {
-                const forecast = day.issued?.twin?.[`h${horizon}`]
-                return (
-                  <div className="horizon" key={horizon}>
-                    <span>+{horizon} day</span>
-                    <b>{number(forecast?.value)} m³/s</b>
-                    <span>{forecast ? `${number(forecast.low)} – ${number(forecast.high)}` : '—'}</span>
-                  </div>
-                )
-              })}
+          </section>
+
+          <section className="card">
+            <h2>Flood water</h2>
+            <MapView
+              gauge={summary.gauge}
+              flood={data.flood}
+              showFlood={showFlood}
+              day={day}
+            />
+            <div className="legend">
+              <span><i className="swatch flood-danger" /> Sentinel-1 flood water</span>
             </div>
-          </section>
-
-          <section className="card">
-            <h2>Catchment</h2>
-            <MapView gauge={summary.gauge} catchment={data.catchment} />
             <p className="note">
-              Warning at {number(summary.thresholds.warning)} m³/s. Danger at {number(summary.thresholds.danger)} m³/s.
-              The twin adds {summary.alpha} of its recent average error to the next forecast.
+              {showFlood
+                ? `This polygon is the radar water from ${radarLabel}. The map is fitted to it.`
+                : `No radar scene on this day. The water mask covers ${radarLabel} only.`}
+              {radar?.area_km2 ? ` Mapped area ${radar.area_km2} km².` : ''}
             </p>
           </section>
         </div>
 
-        <div className="grid">
-          <section className="card">
-            <h2>Did self-correction help? Test years 2017–2018</h2>
-            <ScoreTable metrics={summary.metrics} />
-            <p className="note">
-              NSE is 1 for a perfect forecast and 0 for a forecast no better than the average flow.
-              RMSE is the typical error in m³/s. Open loop never sees a new reading.
-              “New reading only” restarts from the gauge each day. The twin does that and then corrects the bias.
-            </p>
-            <p className="note">
-              1-day warnings, twin: {summary.warnings.twin.hits} hits, {summary.warnings.twin.misses} misses, {summary.warnings.twin.false_alarms} false alarms.
-              Mean notice {summary.warnings.twin.mean_lead_days} days.
-              Open loop: {summary.warnings.open_loop.hits} hits, {summary.warnings.open_loop.misses} misses, {summary.warnings.open_loop.false_alarms} false alarm{summary.warnings.open_loop.false_alarms === 1 ? '' : 's'}.
-            </p>
-          </section>
-
-          <section className="card">
-            <h2>Sentinel-1, {flood.peak_date}</h2>
-            <p className="note">
-              Peak {number(flood.peak_flow)} m³/s. High flow {flood.high_flow_start} to {flood.high_flow_end}.
-              {summary.note}
-            </p>
-            <ul className="passes">
-              {flood.sentinel.passes.map((pass) => (
-                <li key={pass.date}>
-                  {pass.date} · {pass.satellite} · {pass.days_from_peak > 0 ? `${pass.days_from_peak} days after the peak` : `${Math.abs(pass.days_from_peak)} days before the peak`}
-                </li>
-              ))}
-            </ul>
-            <p className="note">{flood.sentinel.method}</p>
-          </section>
-        </div>
+        <section className="card">
+            <h2>The July 2017 flood</h2>
+            {assessment && (
+              <>
+                <div className="event-facts">
+                  <article>
+                    <span>Notice before the peak</span>
+                    <b>{assessment.notice_days} days</b>
+                    <em>
+                      Issued {longDate(assessment.notice_issued)}. The forecast for the peak day was already {number(assessment.notice_forecast)} m³/s, and 3 days is as far ahead as this model looks.
+                    </em>
+                  </article>
+                  <article>
+                    <span>Error on the day of {number(assessment.peak_flow)} m³/s</span>
+                    <b>{signed(assessment.peak_error)} m³/s</b>
+                    <em>
+                      The twin had said {number(assessment.peak_forecast)}. The likely range reached {number(assessment.peak_high)}.
+                    </em>
+                  </article>
+                </div>
+                <table>
+                  <caption>Rise from 23 to 27 July. The error is the river minus the forecast from the day before.</caption>
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>River</th>
+                      <th>Twin, day before</th>
+                      <th>Error</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {assessment.rise.map((item) => (
+                      <tr key={item.date} className={item.date === assessment.peak_date ? 'peak-row' : ''}>
+                        <td>{dayMonth(item.date)}</td>
+                        <td>{number(item.flow)}</td>
+                        <td>{number(item.forecast)}</td>
+                        <td>{signed(item.error)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )}
+        </section>
       </div>
     </div>
   )

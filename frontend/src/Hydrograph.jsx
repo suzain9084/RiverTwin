@@ -5,7 +5,6 @@ export default function Hydrograph({ days, selected }) {
   const values = days.flatMap((day) => [
     day.flow,
     day.landing?.twin?.high,
-    day.landing?.open_loop?.high,
   ].filter((value) => value != null))
   const max = Math.max(1, ...values)
   const innerW = width - pad.left - pad.right
@@ -54,7 +53,6 @@ export default function Hydrograph({ days, selected }) {
       {band.length > 1 && bandBack.length > 1 && (
         <polygon points={`${band.join(' ')} ${bandBack.join(' ')}`} fill="#b7d4d4" opacity="0.85" />
       )}
-      <path d={line((day) => day.landing?.open_loop?.value)} fill="none" stroke="#8aa097" strokeDasharray="5 4" strokeWidth="1.6" />
       <path d={line((day) => day.landing?.twin?.value)} fill="none" stroke="#0e6b6b" strokeWidth="2" />
       <path d={line((day) => day.flow)} fill="none" stroke="#1c2b24" strokeWidth="2" />
       {selectedIndex >= 0 && (

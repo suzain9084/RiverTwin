@@ -25,6 +25,13 @@ def _load(name: str):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _load_optional(name: str):
+    path = ARTIFACTS / name
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 @app.get("/api/health")
 def health():
     ready = (ARTIFACTS / "summary.json").exists()
@@ -37,4 +44,5 @@ def dashboard():
         "summary": _load("summary.json"),
         "days": _load("replay.json"),
         "catchment": _load("catchment.geojson"),
+        "flood": _load_optional("flood.geojson"),
     }

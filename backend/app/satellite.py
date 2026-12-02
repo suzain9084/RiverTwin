@@ -113,9 +113,10 @@ def sentinel_event(peak_date: str, high_start: str, high_end: str) -> dict:
         "passes": list(SENTINEL_PASSES),
         "during_flood": [item for item in SENTINEL_PASSES if high_start <= item["date"] <= high_end],
         "method": (
-            "Sentinel-1 IW GRD scenes that cover Gomlai while the gauge was above "
-            "its warning flow. The area map itself is the Earth Engine script "
-            "backend/satellite/gomlai_gee.js."
+            "Sentinel-1 IW VV for 23 July to 11 August 2017. Dark pixels below an "
+            "Otsu threshold, with permanent water removed. The polygon is "
+            "backend/artifacts/flood.geojson. The 23 July and 4 August passes are "
+            "west of the gauge, so the pixels are the 30 July and 11 August passes."
         ),
     }
 

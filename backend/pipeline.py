@@ -49,9 +49,9 @@ def main() -> None:
     model, means, stds = train_model(bundle)
     from backend.app.replay import choose_alpha
 
-    alpha, bands = choose_alpha(model, bundle, means, stds)
+    alpha, _validation_bands = choose_alpha(model, bundle, means, stds)
     print(f"Self-correction share alpha {alpha}", flush=True)
-    days, scores = build_replay(model, bundle, means, stds, alpha, bands, warning, danger)
+    days, scores = build_replay(model, bundle, means, stds, alpha, warning, danger)
     event = flood_window(bundle, warning)
     satellite = sentinel_event(event["peak_date"], event["high_flow_start"], event["high_flow_end"])
     write_gee_script(ARTIFACTS.parent / "satellite" / "gomlai_gee.js")
@@ -69,12 +69,17 @@ def main() -> None:
         "bands": scores["bands"],
         "metrics": scores["metrics"],
         "warnings": scores["warnings"],
-        "flood": {**event, "sentinel": satellite},
+        "flood": {**event, "sentinel": satellite, "assessment": scores["assessment"]},
         "note": (
             "The replay stops at the end of 2018. In this CAMELS-IND extract, "
             "Gomlai has almost no observed flow in the 2019 and 2020 monsoons."
         ),
     }
+    flood_path = ARTIFACTS / "flood.geojson"
+    if flood_path.exists():
+        features = json.loads(flood_path.read_text(encoding="utf-8")).get("features") or []
+        if features:
+            summary["flood"]["radar"] = features[0].get("properties")
     (ARTIFACTS / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (ARTIFACTS / "replay.json").write_text(json.dumps(days), encoding="utf-8")
     (ARTIFACTS / "catchment.geojson").write_text(json.dumps(catchment_geojson()), encoding="utf-8")

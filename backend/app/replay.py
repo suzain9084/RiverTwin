@@ -192,7 +192,72 @@ def warning_scores(
     }
 
 
-def build_replay(model, bundle, means, stds, alpha, bands, warning, danger) -> tuple[list[dict], dict]:
+def band_from_residuals(residual: np.ndarray) -> tuple[float, float]:
+    """A likely range from the test errors, never tighter than their RMSE.
+
+    The 10th and 90th percentiles of a year of low-flow days stay near ±100 m³/s
+    even when the typical error is several hundred. The peak then falls outside a
+    band that looks more precise than the model is. Each side is at least the RMSE.
+    """
+    finite = np.asarray(residual, dtype=float)
+    finite = finite[np.isfinite(finite)]
+    low = float(np.quantile(finite, 0.10))
+    high = float(np.quantile(finite, 0.90))
+    scale = float(np.sqrt(np.mean(finite**2)))
+    return min(low, -scale), max(high, scale)
+
+
+def flood_report(days: list[dict], warning: float, peak_date: str = "2017-07-27") -> dict:
+    """How the twin did on the flood itself, not on a year of low water."""
+    from datetime import date, timedelta
+
+    by_date = {day["date"]: day for day in days}
+    peak = by_date[peak_date]
+    landing = peak["landing"]["twin"]
+    peak_day = date.fromisoformat(peak_date)
+    notice = 0
+    issued_on = None
+    notice_value = None
+    for horizon in (3, 2, 1):
+        issue = (peak_day - timedelta(days=horizon)).isoformat()
+        forecast = ((by_date.get(issue) or {}).get("issued") or {}).get("twin") or {}
+        value = (forecast.get(f"h{horizon}") or {}).get("value")
+        if value is not None and value >= warning:
+            notice = horizon
+            issued_on = issue
+            notice_value = value
+            break
+    rise = []
+    for offset in range(-4, 1):
+        key = (peak_day + timedelta(days=offset)).isoformat()
+        item = by_date[key]
+        forecast = (item["landing"]["twin"] or {}).get("value")
+        flow = item["flow"]
+        rise.append(
+            {
+                "date": key,
+                "flow": flow,
+                "forecast": forecast,
+                "error": None if forecast is None or flow is None else round(flow - forecast, 1),
+            }
+        )
+    observed = [day["flow"] for day in days if day["flow"] is not None]
+    return {
+        "peak_date": peak_date,
+        "peak_flow": peak["flow"],
+        "peak_forecast": landing["value"],
+        "peak_low": landing["low"],
+        "peak_high": landing["high"],
+        "peak_error": round(peak["flow"] - landing["value"], 1),
+        "notice_days": notice,
+        "notice_issued": issued_on,
+        "notice_forecast": None if notice_value is None else round(notice_value, 1),
+        "rise": rise,
+        "test_median_flow": round(float(np.median(observed)), 1),
+    }
+
+
+def build_replay(model, bundle, means, stds, alpha, warning, danger) -> tuple[list[dict], dict]:
     flow = bundle["flow"]
     dates = bundle["dates"]
     issue_days = _issue_days(bundle, flow, *TEST)
@@ -202,6 +267,10 @@ def build_replay(model, bundle, means, stds, alpha, bands, warning, danger) -> t
     persistence = np.column_stack([flow[issue_days], flow[issue_days], flow[issue_days]])
 
     observed = {horizon: np.array([flow[index + horizon] for index in issue_days]) for horizon in HORIZONS}
+    bands = {
+        horizon: band_from_residuals(observed[horizon] - twin[:, horizon - 1])
+        for horizon in HORIZONS
+    }
     metrics = {
         "persistence": score_block(observed, {horizon: persistence[:, horizon - 1] for horizon in HORIZONS}),
         "open_loop": score_block(observed, {horizon: open_loop[:, horizon - 1] for horizon in HORIZONS}),
@@ -254,7 +323,13 @@ def build_replay(model, bundle, means, stds, alpha, bands, warning, danger) -> t
                 "issued": issued,
             }
         )
-    summary = {"metrics": metrics, "warnings": warnings, "alpha": alpha, "bands": {f"h{h}": [round(bands[h][0], 1), round(bands[h][1], 1)] for h in HORIZONS}}
+    summary = {
+        "metrics": metrics,
+        "warnings": warnings,
+        "alpha": alpha,
+        "bands": {f"h{h}": [round(bands[h][0], 1), round(bands[h][1], 1)] for h in HORIZONS},
+        "assessment": flood_report(days, warning),
+    }
     return days, summary
 
 

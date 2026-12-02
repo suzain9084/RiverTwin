@@ -20,16 +20,16 @@
   "alpha": 0.15,
   "bands": {
     "h1": [
-      -73.4,
-      130.0
+      -467.4,
+      467.4
     ],
     "h2": [
-      -214.6,
-      69.5
+      -609.7,
+      609.7
     ],
     "h3": [
-      -255.4,
-      60.1
+      -697.1,
+      697.1
     ]
   },
   "metrics": {
@@ -87,6 +87,48 @@
       "h3": {
         "nse": 0.487,
         "rmse": 697.1
+      }
+    },
+    "ridge": {
+      "h1": {
+        "nse": 0.772,
+        "rmse": 464.6
+      },
+      "h2": {
+        "nse": 0.607,
+        "rmse": 610.4
+      },
+      "h3": {
+        "nse": 0.503,
+        "rmse": 685.8
+      }
+    },
+    "cnn": {
+      "h1": {
+        "nse": 0.794,
+        "rmse": 441.4
+      },
+      "h2": {
+        "nse": 0.643,
+        "rmse": 581.1
+      },
+      "h3": {
+        "nse": 0.527,
+        "rmse": 669.5
+      }
+    },
+    "gru": {
+      "h1": {
+        "nse": 0.751,
+        "rmse": 486.1
+      },
+      "h2": {
+        "nse": 0.604,
+        "rmse": 612.7
+      },
+      "h3": {
+        "nse": 0.505,
+        "rmse": 684.5
       }
     }
   },
@@ -165,8 +207,104 @@
           "days_from_peak": 15
         }
       ],
-      "method": "Sentinel-1 IW GRD scenes that cover Gomlai while the gauge was above its warning flow. The area map itself is the Earth Engine script backend/satellite/gomlai_gee.js."
+      "method": "Sentinel-1 IW VV for 23 July to 11 August 2017. Dark pixels below an Otsu threshold, with permanent water removed. The polygon is the exported water mask. The 23 July and 4 August passes are west of the gauge, so the pixels are the 30 July and 11 August passes."
+    },
+    "assessment": {
+      "peak_date": "2017-07-27",
+      "peak_flow": 12999.9,
+      "peak_forecast": 5270.4,
+      "peak_low": 4803.0,
+      "peak_high": 5737.8,
+      "peak_error": 7729.5,
+      "notice_days": 3,
+      "notice_issued": "2017-07-24",
+      "notice_forecast": 2364.0,
+      "rise": [
+        {
+          "date": "2017-07-23",
+          "flow": 2985.0,
+          "forecast": 1288.6,
+          "error": 1696.4
+        },
+        {
+          "date": "2017-07-24",
+          "flow": 5678.3,
+          "forecast": 3807.6,
+          "error": 1870.7
+        },
+        {
+          "date": "2017-07-25",
+          "flow": 5536.2,
+          "forecast": 5101.6,
+          "error": 434.6
+        },
+        {
+          "date": "2017-07-26",
+          "flow": 4552.1,
+          "forecast": 4249.5,
+          "error": 302.6
+        },
+        {
+          "date": "2017-07-27",
+          "flow": 12999.9,
+          "forecast": 5270.4,
+          "error": 7729.5
+        }
+      ],
+      "test_median_flow": 28.1
+    },
+    "radar": {
+      "name": "Sentinel-1 flood water",
+      "start": "2017-07-23",
+      "end": "2017-08-11",
+      "scenes": [
+        "2017-07-30",
+        "2017-08-11"
+      ],
+      "area_km2": 35.67,
+      "threshold_db": -12.05,
+      "gauge": [
+        84.94374,
+        21.83544
+      ],
+      "note": "One water mask for 23 July to 11 August 2017, from Sentinel-1 RTC VV. Dark pixels below an Otsu threshold, with permanent water removed. Passes that cover Gomlai in that window: 2017-07-30, 2017-08-11. The 23 July and 4 August passes are west of the gauge and are not in this polygon."
     }
   },
-  "note": "The replay stops at the end of 2018. In this CAMELS-IND extract, Gomlai has almost no observed flow in the 2019 and 2020 monsoons."
+  "note": "The replay stops at the end of 2018. In this CAMELS-IND extract, Gomlai has almost no observed flow in the 2019 and 2020 monsoons.",
+  "peak_errors": {
+    "persistence": {
+      "peak_forecast": 4552.1,
+      "peak_error": 8447.8
+    },
+    "open_loop": {
+      "peak_forecast": 4192.4,
+      "peak_error": 8807.5
+    },
+    "twin": {
+      "peak_forecast": 5270.4,
+      "peak_error": 7729.5
+    },
+    "update_only": {
+      "peak_forecast": 5201.6,
+      "peak_error": 7798.3
+    },
+    "ridge": {
+      "peak_forecast": 4860.8,
+      "peak_error": 8139.2
+    },
+    "cnn": {
+      "peak_forecast": 5779.2,
+      "peak_error": 7220.7
+    },
+    "gru": {
+      "peak_forecast": 4853.2,
+      "peak_error": 8146.8
+    }
+  },
+  "extra_models": {
+    "trained_on": "1980-01-01 to 2013-12-31",
+    "validated_on": "2014-01-01 to 2016-12-31",
+    "ridge_lambda": 1000.0,
+    "note": "Ridge, the temporal CNN, and the GRU forecast 1, 2 and 3 days from the same 14-day rainfall and flow window as the LSTM. Each day starts from the gauge. The twin is the LSTM plus the recent-error correction."
+  }
 }
